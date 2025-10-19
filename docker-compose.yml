@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  asm-web:
+    build: .
+    container_name: asm-8086-web
+    ports:
+      - '8080:80'
+    volumes:
+      - ./examples:/home/asmuser/work/examples:rw
+      - ./scripts:/home/asmuser/scripts:ro
+      - ./webapp:/home/asmuser/webapp_src:ro
+    environment:
+      - UID=${UID}
+      - GID=${GID}
+    user: "${UID}:${GID}"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev
+    read_only: false

@@ -1,0 +1,29 @@
+{
+  "name": "ASM 8086 Web Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "UID": "${localEnv:UID}",
+      "GID": "${localEnv:GID}"
+    }
+  },
+  "runArgs": [
+    "--user", "${localEnv:UID}:${localEnv:GID}",
+    "--cap-drop", "ALL",
+    "--security-opt", "no-new-privileges:true",
+    "-p", "8080:80"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/asmuser/work,type=bind,consistency=cached",
+  "workspaceFolder": "/home/asmuser/work",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "terminal.integrated.shell.linux": "/bin/bash"
+      }
+    }
+  }
+}
